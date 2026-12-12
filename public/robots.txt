@@ -1,0 +1,3 @@
+# App de uso privado: sin indexar.
+User-agent: *
+Disallow: /
