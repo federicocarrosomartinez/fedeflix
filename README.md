@@ -1,23 +1,19 @@
 # Fedeflix
 
-Catálogo de cine de dominio público y licencia libre, con aspecto de plataforma de streaming. Uso privado. Sin cuentas, sin claves, sin cookies de seguimiento. «Mi lista» se guarda solo en el dispositivo (localStorage).
+App privada de cine de dominio público y licencia libre (Laboratorio Apps IA · Federico Carroso Martínez).
 
-Creado por Federico Carroso Martínez · Laboratorio Apps IA.
+- Catálogo en vivo desde Internet Archive (sin claves ni registro) a través de un Worker de Cloudflare (`src/worker.js`).
+- Reproductor: el embed oficial de archive.org. Fedeflix no aloja ningún vídeo.
+- "Otras webs": enlaces a servicios oficiales gratuitos (RTVE Play, Pluto TV, YouTube, etc.).
+- Mi lista y "Vistas hace poco" se guardan solo en el dispositivo. Sin cookies de seguimiento.
 
-## Estado real (léelo antes de publicar)
-- **Es una demo.** El catálogo (18 títulos) está escrito a mano en `public/index.html` (`CAT`). Las duraciones, fuentes y licencias deben verificarse con cada fuente.
-- **El reproductor está simulado.** Muestra una barra de progreso falsa. Aún no se ha conectado a Internet Archive, WikiFlix, Wikimedia Commons ni YouTube.
-- Carátulas provisionales (degradados con el título).
-- El dominio público varía según el país: cada ficha lo avisa. No es asesoramiento legal.
-- **Enlaces a otras webs** (RTVE Play, Pluto TV, YouTube, Tivify, Mediaset Infinity, Rakuten TV, Plex, Atresplayer): elegidos de guías de 2025–2026 y **sin comprobar uno a uno**. Revisar que abren y que siguen siendo gratuitos.
-- **Enviar a la tele:** el botón del reproductor abre una guía (Smart View, YouTube, Cast del navegador). Aún no envía nada por sí mismo. Pendiente de probar con la tele Samsung real.
-- **Logo:** el aportado por el autor. Se parece a marcas de terceros (tipografía roja condensada tipo Netflix y flecha curva tipo Amazon). Conviene sustituirlo o consultarlo antes de publicar la app abiertamente.
+## Despliegue
+Cloudflare Workers con build vacío y `npx wrangler deploy`. Tras desplegar, abrir `/api/salud`: debe mostrar `todoOk: true` y el total de cada fila.
 
-## Estructura
-- `public/index.html` — toda la app (HTML + CSS + JS, tema claro/oscuro, móvil y escritorio).
-- `public/fonts/` — Inter y Bricolage Grotesque en local (no se carga nada de Google Fonts).
-- `public/_headers`, `public/robots.txt` — sin indexar (`noindex`).
-- `wrangler.jsonc` — Cloudflare Workers con activos estáticos.
+## Estado de verificación
+Probado con respuestas **simuladas** de Internet Archive (17 tests + navegador, escritorio/móvil, claro/oscuro, fallo de la fuente). La conexión real con archive.org NO se pudo probar desde el entorno de desarrollo: comprobar `/api/salud` y `/api/inicio` tras el primer despliegue.
 
-## Despliegue (Cloudflare Workers, plan gratuito)
-Conectar el repositorio en Cloudflare (Workers & Pages → Create → Import a repository). Build command: vacío. Deploy command: `npx wrangler deploy`. No necesita variables ni claves.
+## Pendientes
+- El logo recuerda en estilo a marcas conocidas: valorar uno propio antes de publicarlo abierto.
+- Comprobar los enlaces de "Otras webs" y el estado de dominio público de cada título en tu país. No es asesoramiento legal.
+- Enviar a la tele: solo guía (Smart View / Cast); depende del modelo de tele.
