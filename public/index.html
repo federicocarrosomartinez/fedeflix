@@ -348,7 +348,7 @@ footer{padding:26px clamp(16px,3.2vw,48px) 110px;color:var(--mut);font-size:13px
 
 <script>
 /* Fedeflix · cliente. Catálogo en vivo desde /api (Worker) -> Internet Archive. Nada de datos de ejemplo. */
-var GEN=[{k:'terror',n:'Terror'},{k:'comedia',n:'Comedia'},{k:'scifi',n:'Ciencia ficción'},{k:'negro',n:'Cine negro'},{k:'western',n:'Western'},{k:'animacion',n:'Animación'},{k:'documental',n:'Documental'},{k:'mudo',n:'Cine mudo'}];
+var GEN=[{k:'espanol',n:'En español'},{k:'terror',n:'Terror'},{k:'comedia',n:'Comedia'},{k:'scifi',n:'Ciencia ficción'},{k:'negro',n:'Cine negro'},{k:'western',n:'Western'},{k:'animacion',n:'Animación'},{k:'documental',n:'Documental'},{k:'mudo',n:'Cine mudo'}];
 var SITES=[
  {n:'RTVE Play',u:'https://www.rtve.es/play/',d:'Cine español, series, documentales y la sección Somos Cine, de la televisión pública.',tg:['Gratis','Cine español'],h:4},
  {n:'Pluto TV',u:'https://pluto.tv/es',d:'Canales de cine las 24 horas y catálogo bajo demanda, financiado con anuncios.',tg:['Gratis con anuncios','Canales en directo'],h:215},
@@ -499,7 +499,7 @@ function pageHtml(title,sub,withChips){
 function render(keep){
   var v=state.view;var h='';
   if(v==='home')h=homeHtml();
-  else if(v==='movies')h=pageHtml('Películas','Cine de dominio público y licencia libre, de Internet Archive',true);
+  else if(v==='movies')h=pageHtml('Películas','Cine de dominio público y licencia libre, de Internet Archive. Casi todo está en inglés; usa el filtro “En español”',true);
   else if(v==='mudo')h=pageHtml('Cine mudo','Los inicios del cine',false);
   else if(v==='docs')h=pageHtml('Documentales','Realidad filmada hace décadas',false);
   else if(v==='search')h='<div class="page"><div class="mq"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar</span><input id="q2" type="search" placeholder="Título, director o tema" autocomplete="off" maxlength="80" value="'+esc(state.q)+'"></label></div><h1 id="stitle">'+(state.q.trim()?'Resultados para “'+esc(state.q.trim())+'”':'Buscar')+'</h1><div class="sub">Escribe un título, un director o un tema. Los títulos suelen estar en inglés.</div><div id="gridbox"></div></div>';

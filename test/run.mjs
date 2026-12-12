@@ -119,3 +119,22 @@ await t('rutas: método, 404 y estáticos', async () => {
   assert.equal(await (await get('/index.html')).text(), 'estatico /index.html');
 });
 console.log(`\n${n} pruebas correctas`);
+
+await t('En español: exige licencia declarada y no usa las colecciones', async () => {
+  const ll = mockIA((q) => respuesta([doc(1), doc(2), doc(3)]));
+  const r = await buscaIA({ genero: 'espanol' });
+  assert.equal(r.items.length, 3);
+  const q = decodeURIComponent(ll[0]).replace(/\+/g, ' ');
+  assert.ok(q.includes('language:(Spanish'), q);
+  assert.ok(q.includes('licenseurl:*'), q);
+  assert.ok(!q.includes('collection:(feature_films'), q);
+});
+await t('En español: si no hay nada con licencia, cae a colecciones de cine libre filtradas por idioma', async () => {
+  const ll = mockIA((q) => (q.includes('licenseurl:*') ? respuesta([], 0) : respuesta([doc(4), doc(5), doc(6)])));
+  const r = await buscaIA({ genero: 'espanol' });
+  assert.equal(ll.length, 2);
+  assert.equal(r.items.length, 3);
+  assert.ok(decodeURIComponent(ll[1]).includes('collection:(feature_films'));
+  assert.ok(!decodeURIComponent(ll[1]).includes('licenseurl:*'));
+});
+console.log(n + ' pruebas correctas (con español)');

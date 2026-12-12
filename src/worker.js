@@ -2,13 +2,15 @@
 // Catálogo en vivo desde la API pública de Internet Archive (sin claves).
 // No guarda nada del usuario. Si Internet Archive falla, responde 502 y la app lo dice (nunca inventa datos).
 
-export const VERSION = '2026-12-13-a';
+export const VERSION = '2026-12-13-b';
 const IA = 'https://archive.org';
 const TIMEOUT_MS = 8000;
 
 // Colecciones de cine de Internet Archive donde buscamos.
 const COLECCIONES = 'feature_films OR silent_films OR SciFi_Horror OR film_noir OR Comedy_Films OR animationandcartoons';
 const BASE = `mediatype:movies AND collection:(${COLECCIONES})`;
+
+const ESP = '(language:(Spanish OR spa OR es OR Español OR Castellano) OR subject:(Spain OR España OR "cine español" OR "cine mudo español"))';
 
 // Géneros: clave -> consulta Lucene adicional.
 export const GENEROS = {
@@ -21,8 +23,12 @@ export const GENEROS = {
   western: { titulo: 'Westerns', q: 'subject:(western)' },
   animacion: { titulo: 'Animación', q: 'collection:animationandcartoons' },
   documental: { titulo: 'Documentales', q: 'subject:(documentary)' },
+  // En español: busca en todo el cine de Internet Archive, pero SOLO títulos con licencia declarada
+  // (dominio público / Creative Commons), porque mucho cine en español subido por usuarios sí tiene derechos.
+  // Si esa consulta no devuelve nada, usa las colecciones de cine libre filtrando por idioma.
+  espanol: { titulo: 'En español', sinBase: true, q: `${ESP} AND licenseurl:*`, alt: `${BASE} AND ${ESP}` },
 };
-const FILAS_INICIO = ['populares', 'terror', 'comedia', 'scifi', 'negro', 'mudo', 'western', 'animacion', 'documental'];
+const FILAS_INICIO = ['populares', 'espanol', 'terror', 'comedia', 'scifi', 'negro', 'mudo', 'western', 'animacion', 'documental'];
 const CAMPOS = ['identifier', 'title', 'year', 'date', 'description', 'creator', 'downloads', 'runtime', 'licenseurl'];
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8' };
@@ -127,10 +133,16 @@ async function conTiempo(url) {
 }
 
 export async function buscaIA({ genero = '', q = '', pag = 1, n = 24 }) {
-  const partes = [BASE];
-  if (genero && GENEROS[genero] && GENEROS[genero].q) partes.push(GENEROS[genero].q);
+  const g = GENEROS[genero];
   const txt = consultaTexto(q);
-  if (txt) partes.push(txt);
+  const base = g && g.sinBase ? 'mediatype:movies' : BASE;
+  const r = await consulta([base, g && g.q, txt], txt, n, pag);
+  if (r.total === 0 && g && g.alt) return consulta([g.alt, txt], txt, n, pag);
+  return r;
+}
+
+async function consulta(partes, txt, n, pag) {
+  partes = partes.filter(Boolean);
   const p = new URLSearchParams();
   p.set('q', partes.join(' AND '));
   CAMPOS.forEach((c) => p.append('fl[]', c));
