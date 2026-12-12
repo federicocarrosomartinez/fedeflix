@@ -23,7 +23,7 @@ globalThis.fetch = async (input) => {
   const ini = (page - 1) * rows;
   return new Response(JSON.stringify(respuesta(todos.slice(ini, ini + rows), todos.length)), { status: 200 });
 };
-const TIPOS = { '.html': 'text/html', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.jsonc': 'text/plain' };
+const TIPOS = { '.html': 'text/html', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.jsonc': 'text/plain', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript' };
 const ASSETS = { fetch: async (r) => {
   let p = new URL(r.url).pathname; if (p === '/') p = '/index.html';
   const f = path.join(PUB, p);

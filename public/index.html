@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fedeflix · Laboratorio Apps IA</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="theme-color" content="#12171F">
+
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <style>
@@ -592,6 +597,7 @@ $('#about').onclick=about;
 (function(){var s=store('ff_theme');var t=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t)})();
 setInterval(function(){if(state.view==='home'&&state.home&&!$('.ov.open')&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches){state.feat++;swapHero()}},9000);
 render();
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
